@@ -30,8 +30,40 @@ public class IsAnagram {
 		return true;
 	}
 
+	public static boolean findAnagram(String word1, String word2) {
+		boolean status = true;
+
+		int[] array = new int[26];
+
+		word1 = word1.toLowerCase();
+		word2 = word2.toLowerCase();
+
+		for (int i = 0; i < word1.length(); i++) {
+			char letter = word1.charAt(i);
+			int index = letter - 'a';
+			array[index]++;
+		}
+
+		for (int i = 0; i < word2.length(); i++) {
+			char letter = word2.charAt(i);
+			int index = letter - 'a';
+			array[index]--;
+		}
+
+		for (int i = 0; i < array.length; i++) {
+			if (array[i] != 0) {
+				status = false;
+				break;
+			}
+		}
+
+		return status;
+	}
+
 	public static void main(String[] args) {
 		boolean status = isAnagram("m", "mm");
+//		boolean status = findAnagram("ate", "tea");
+		System.out.println(status);
 		if (status) {
 			System.out.println("Both Strings are Anagrams !");
 		} else {
