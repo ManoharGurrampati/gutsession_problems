@@ -31,7 +31,7 @@ public class SubArraySumEqualsK {
 		Map<Integer, Integer> map = new HashMap<>();
 		int compliment;
 		map.put(0, 1);
-		
+
 		for (int i = 0; i < array.length; i++) {
 			sum += array[i];
 			compliment = sum - k;
@@ -44,8 +44,8 @@ public class SubArraySumEqualsK {
 	}
 
 	public static void main(String[] args) {
-		int[] array = { 3 };
-		int k = 3;
+		int[] array = { 1, 4, 8, 6, 3, 2, 3, 2 };
+		int k = 5;
 		System.out.println("Total no.of sub arrays whose sum equals to k : " + findSubArraySumOptimized(array, k));
 
 	}
