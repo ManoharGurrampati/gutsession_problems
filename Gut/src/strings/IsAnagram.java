@@ -61,8 +61,8 @@ public class IsAnagram {
 	}
 
 	public static void main(String[] args) {
-		boolean status = isAnagram("m", "mm");
-//		boolean status = findAnagram("ate", "tea");
+//		boolean status = isAnagram("m", "mm");
+		boolean status = findAnagram("ate", "tea");
 		System.out.println(status);
 		if (status) {
 			System.out.println("Both Strings are Anagrams !");

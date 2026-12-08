@@ -1,11 +1,11 @@
 package strings;
 
 import java.util.HashMap;
+import java.util.Map;
 
 //"A support team receives a string of characters from a log. 
 //They want the first character that appears only once, and they want its position. 
 //If every character repeats, tell them there is none."
-
 public class FirstUniqueCharacter {
 	public static void main(String[] args) {
 		String str = "swiss";
@@ -16,8 +16,11 @@ public class FirstUniqueCharacter {
 		} else {
 			System.out.println("No unique character found!");
 		}
+
+		findFirstRepeatingElement("swiss");
 	}
 
+//	Method to find first unique character in the string.
 	private static int findFirstUniqueChar(String str) {
 		int index = -1;
 //		Checking edges cases.
@@ -41,5 +44,27 @@ public class FirstUniqueCharacter {
 			}
 		}
 		return index;
+	}
+
+//	Method to find first repeating character in the string.
+	private static void findFirstRepeatingElement(String str) {
+		if (str == null || str.length() == 0) {
+			System.out.println("String can't be null or empty!");
+		}
+
+		Map<Character, Integer> map = new HashMap<>();
+		char ch;
+		for (int i = 0; i < str.length(); i++) {
+			ch = str.charAt(i);
+			map.put(ch, map.getOrDefault(ch, 0) + 1);
+		}
+
+		for (int i = 0; i < str.length(); i++) {
+			ch = str.charAt(i);
+			if (map.get(ch) > 1) {
+				System.out.println("First Repeating Element is : " + ch);
+				break;
+			}
+		}
 	}
 }

@@ -33,7 +33,7 @@ public class QuickSort {
 	}
 
 	public static void main(String[] args) {
-		int[] array = { 50, 10, 30, 60, 80, 20, 90 };
+		int[] array = { 3, 2, 1, 5, 7, 9 };
 		quickSort(array, 0, array.length - 1);
 		System.out.println(Arrays.toString(array));
 	}
