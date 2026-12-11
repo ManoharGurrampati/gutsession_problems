@@ -3,7 +3,12 @@ package arrays_problems;
 public class MaximumSubArraySum {
 
 //	Optimized Solution.
-	public static int findSubArrayMax(int[] array) {
+	public static Integer findSubArrayMax(int[] array) {
+
+		if (array.length == 0) {
+			return null;
+		}
+
 		int sum = array[0];
 		int max = array[0];
 		for (int i = 1; i < array.length; i++) {
@@ -17,11 +22,16 @@ public class MaximumSubArraySum {
 	}
 
 //	Brutt-force Approach
-	public static int calculateSubArrayMax(int[] array) {
+	public static Integer calculateSubArrayMax(int[] array) {
+
+		if (array.length == 0) {
+			return null;
+		}
+
 		int max = Integer.MIN_VALUE;
-		for (int i = 1; i < array.length; i++) {
+		for (int i = 0; i < array.length; i++) {
 			int sum = 0;
-			for (int j = 1; j < array.length; j++) {
+			for (int j = i; j < array.length; j++) {
 				sum += array[j];
 				max = Math.max(sum, max);
 			}
@@ -30,8 +40,8 @@ public class MaximumSubArraySum {
 	}
 
 	public static void main(String[] args) {
-		int[] array = { -3, -1, -2 };
-		int maxSum = findSubArrayMax(array);
+		int[] array = {};
+		Integer maxSum = findSubArrayMax(array);
 		System.out.println("The Maximum SubArray Sum is : " + maxSum);
 		System.out.println("The Maximum SubArray Sum is : " + calculateSubArrayMax(array));
 	}
